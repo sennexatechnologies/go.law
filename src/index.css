@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0d0d0d;
+  --color-charcoal: #2b2b2b;
+  --color-ivory: #faf9f6;
+  --color-champagne: #b89a63;
+  --color-brass: #80683d; /* accessible muted-brass text on warm white */
+  --color-stone: #5f5e58; /* stone grey, adjusted for AA contrast */
+  --color-line: #e4e0d8;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+  ::selection { background: var(--color-champagne); color: var(--color-ink); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer utilities {
+  .t-hero { font-size: clamp(2.9rem, 7.2vw, 5.4rem); }
+  .t-page { font-size: clamp(2.6rem, 5.8vw, 4.4rem); }
+  .t-section { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+  .t-sub { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; }
+  .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+}
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.navlink { position: relative; }
+.navlink::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .4s ease; }
+.navlink:hover::after, .navlink[aria-current='page']::after { transform: scaleX(1); }
+.ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s ease; }
+.ulink:hover { background-size: 100% 1px; }

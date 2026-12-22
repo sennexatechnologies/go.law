@@ -1,0 +1,10 @@
+{
+  "description": "Explore G.A. Okumu & Co. Advocates\u2019 legal services, meet its professionals, read legal insights and make informed enquiries with ease.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
